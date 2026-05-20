@@ -29,10 +29,6 @@ class WordProcessor:
     def set_state(self, state: WordState['WordProcessor']):
         self._state = state
 
-        # Detects failstate because handle() isn't ran after last character
-        if isinstance(state, FailState):
-            self.is_valid = False
-
     def detect_capital_use(self, word: str) -> bool:
         for char in word:
             self._state.handle(self, char.isupper())
@@ -68,20 +64,14 @@ class GeneralUpperState(WordState[WordProcessor]):
 class LemmetizedState(WordState[WordProcessor]):
     def handle(self, context: WordProcessor, is_upper: bool):
         if is_upper:
-            self.transition(context, FailState)
+            context.is_valid = False
 
 class CapitalizedState(WordState[WordProcessor]):
     def handle(self, context: WordProcessor, is_upper: bool):
         if is_upper:
-            self.transition(context, FailState)
+            context.is_valid = False
 
 class AcronymState(WordState[WordProcessor]):
     def handle(self, context: WordProcessor, is_upper: bool):
         if not is_upper:
-            self.transition(context, FailState)
-
-class FailState(WordState[WordProcessor]):
-    def handle(self, context: WordProcessor, is_upper: bool):
-        # `is_valid` is not changed here
-        # its changed in `set_state`
-        pass
+            context.is_valid = False

@@ -1,6 +1,6 @@
 # **Detect Capital**
 
-Date: May 19, 2026
+Date: May 20, 2026
 
 ## Solution Analytics
 
@@ -12,9 +12,9 @@ Date: May 19, 2026
 
 ### **Memory**
 
-* **Usage:** `19.49` megabytes
-* **Beats:** `23.53%` of users
-* `░░░░░░░█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+* **Usage:** `19.27` megabytes
+* **Beats:** `62.46%` of users
+* `░░░░░░░░░░░░░░░░░░░░░░░░`█`░░░░░░░░░░░░░░░`
 
 ## **Key**
 
